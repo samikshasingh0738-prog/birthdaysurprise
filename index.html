@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Abhi 🩵</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#edf6ff;color:#557b9f;
+ font-family:Georgia,serif;text-align:center;
+}
+section{
+ min-height:100vh;padding:35px 18px;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+}
+.hidden{display:none!important}
+.card{
+ background:white;padding:28px 21px;
+ border-radius:25px;width:100%;max-width:440px;
+ box-shadow:0 8px 30px #aacce455;
+}
+h1{color:#6599c4;line-height:1.4}
+h2{color:#78a6cc}
+p{line-height:1.85}
+button{
+ border:0;border-radius:30px;padding:13px 23px;
+ background:#a9cdeb;color:white;font-size:15px;
+ margin:8px;cursor:pointer;
+}
+input{
+ width:100%;padding:15px;border:1px solid #c7dfef;
+ border-radius:14px;text-align:center;font-size:16px;
+ margin:12px 0;
+}
+#hint{
+ background:#f0f7fd;padding:14px;border-radius:15px;
+ margin-top:12px;font-size:14px;
+}
+#decorations span{
+ position:fixed;top:-30px;pointer-events:none;
+ animation:fall linear infinite;z-index:0;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+section>*{position:relative;z-index:1}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;width:100%;max-width:440px;
+}
+.gift{
+ background:white;border-radius:20px;padding:22px 8px;
+ border:1px solid #dfedf8;cursor:pointer;
+ box-shadow:0 5px 18px #aacce433;
+}
+.gift span{display:block;font-size:35px;margin-bottom:10px}
+.photo{
+ background:#f7fbff;border:2px dashed #b4d3ed;
+ border-radius:18px;padding:35px 12px;margin:12px 0;
+ min-height:120px;
+}
+.letter{
+ text-align:left;white-space:pre-line;
+ line-height:2;color:#6485a4;
+ background:#f7fbff;padding:20px;
+ border-radius:18px;font-size:15px;
+}
+.modal{
+ position:fixed;inset:0;background:#7198b8aa;
+ display:flex;align-items:center;justify-content:center;
+ padding:18px;z-index:10;
+}
+.modal .card{max-height:85vh;overflow:auto}
+a.song{
+ display:inline-block;background:#a9cdeb;color:white;
+ padding:13px 22px;border-radius:30px;
+ text-decoration:none;margin:10px;
+}
+footer{padding:20px;color:#8aaecb}
+</style>
+</head>
+
+<body>
+
+<div id="decorations"></div>
+
+<!-- SECRET ENTRANCE -->
+<section id="login">
+ <div class="card">
+  <div style="font-size:42px">🩵 🕊️ 🩵</div>
+  <p>A LITTLE SURPRISE AWAITS YOU</p>
+  <h1>MERI PYAARI SI<br>SHARMILI BINDNI</h1>
+  <p>A little world made just for you ♡</p>
+
+  <input id="password" type="password"
+  placeholder="Enter your secret password">
+
+  <button onclick="unlock()">UNLOCK ♡</button>
+  <p id="message"></p>
+
+  <button onclick="showHint()"
+  style="background:#d9eafa;color:#557b9f">
+  💡 Show Hint
+  </button>
+
+  <div id="hint" class="hidden">
+   Thoda sa tricky kar rhi thi🤭,First meri DOB then yours then my month then yours😉
+  </div>
+ </div>
+</section>
+
+<!-- WELCOME -->
+<section id="welcome" class="hidden">
+ <div class="card">
+  <div style="font-size:55px">🎂</div>
+  <p>FINALLY, YOU'RE HERE!</p>
+  <h1>AAIYEEE AAPKAA INTEZAAR THA💋</h1>
+  <h2>HAPPY BIRTHDAY ABHI! 🩵</h2>
+  <p>Today is your day, so get ready for a little surprise made just for you.</p>
+  <button onclick="go('gifts')">LET'S BEGIN ✨</button>
+ </div>
+</section>
+
+<!-- GIFTS -->
+<section id="gifts" class="hidden">
+ <h1>A Few Little Surprises 🩵</h1>
+ <p>Har gift ke andar kuch special hai...</p>
+
+ <div class="grid">
+  <div class="gift" onclick="openGift(0)">
+   <span>📸</span>Gift 1<br>Memories
+  </div>
+  <div class="gift" onclick="openGift(1)">
+   <span>💌</span>Gift 2<br>A Little Letter
+  </div>
+  <div class="gift" onclick="openGift(2)">
+   <span>🧸</span>Gift 3<br>Reasons
+  </div>
+  <div class="gift" onclick="openGift(3)">
+   <span>🎵</span>Gift 4<br>Our Song
+  </div>
+ </div>
+
+ <button onclick="go('album')">ONE LAST SURPRISE →</button>
+</section>
+
+<!-- POPUP -->
+<div id="popup" class="modal hidden">
+ <div class="card">
+  <h2 id="popupTitle"></h2>
+  <div id="popupText"></div>
+  <button onclick="closeGift()">CLOSE ♡</button>
+ </div>
+</div>
+
+<!-- PHOTO ALBUM -->
+<section id="album" class="hidden">
+ <div class="card">
+  <div style="font-size:42px">📖🩵</div>
+  <h1>Our Little Photo Album</h1>
+  <p>A little collection of us, our moments and memories.</p>
+
+  <div class="photo">🩵<br>Our Memory 01</div>
+  <div class="photo">🤍<br>Our Memory 02</div>
+  <div class="photo">🩵<br>Our Memory 03</div>
+  <div class="photo">🤍<br>Our Memory 04</div>
+
+  <p>More memories to come... ♡</p>
+  <button onclick="go('final')">FINALLY... 💌</button>
+ </div>
+</section>
+
+<!-- FINAL -->
+<section id="final" class="hidden">
+ <div class="card">
+  <div style="font-size:55px">🕊️</div>
+  <p>31 DECEMBER 2006</p>
+  <h1>HAPPY BIRTHDAY ABHI! 🩵</h1>
+  <p>One more year of you being you. May this year bring you endless happiness, beautiful memories and everything your heart wishes for.</p>
+  <h2>Stay happy, meri jaan ♡</h2>
+  <p>And remember...</p>
+  <h2>YOU'RE JUST MY TIMEPAAS! 😉</h2>
+  <p>Made with love,</p>
+  <h2>SAMII 🫶🏻</h2>
+ </div>
+</section>
+
+<footer>Made with love ♡ Just for Abhi</footer>
+
+<script>
+const SECRET="07310312";
+
+function unlock(){
+ const entered=document.getElementById("password").value;
+ const message=document.getElementById("message");
+
+ if(entered===SECRET){
+  message.textContent="";
+  go("welcome");
+ }else{
+  message.textContent=
+  "Nahi,aap pehchaan nahi paayee,DHOKAA😭";
+  document.getElementById("hint").classList.add("hidden");
+ }
+}
+
+function showHint(){
+ document.getElementById("hint").classList.remove("hidden");
+}
+
+function go(id){
+ document.querySelectorAll("section").forEach(s=>
+ s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+const letter=`First of all, A VERY HAPPY BIRTHDAY, my cutiepiee, my bachaa chotu sa! 🩵💋
+
+I LOVE YOU SO MUCHH! 💗 And you know this.
+
+Kehna toh bohot kuch chahti hu, but thodu sa hi kahungi. 😌 I don't wanna give you that feeling that YOU'RE ONE OF THE MOST IMPORTANT PERSON TO ME!! Baaki meri jaan ko pata hai. 🤭
+
+As aap ab 20 ke ho chuke ho, ya kahu 21? 😏 Aap ab bade ho chuke ho ji, aapki teenage life over ho chuki hai ji. 😊 But I loved it! Puri teenage life mein hi aapki girl thi aur rahungi adulthood mein bhi. (Sirf 2-3 saal hoooo, fir fiancé 🤭, fir official malkin, uhmm I mean wife! 🫣)
+
+2026 saath gaya aur aapka yeh saal achha gaya. I hope waise hi agla saal bhi mastttt, jhakkas jaaye! Aur Bhagwaan ji kare 2028 wala aapka birthday hum saath manayein. Haayee, Manali jaise! Thu thu thu thu 🧿
+
+Chal zyada nahi kahungi. Tujhe lagega tu important hai but but you're not. YOU'RE JUST MY TIMEPAAS! 😉
+
+I love you, My baby gurl!!! 💋
+
+Yours lovingly/dovingly/beautiful/hot/sexy future wife,
+
+SAMII 🫶🏻`;
+
+const gifts=[
+ {
+  title:"Our Memories 📸",
+  text:"Some moments deserve their own little corner. Our photo album is waiting for you! 🩵"
+ },
+ {
+  title:"A Little Letter For You 💌",
+  text:letter
+ },
+ {
+  title:"Reasons You're Special 🧸",
+  text:"Your smile, your silly jokes, our conversations, our little nok-jhok and all those moments. You make ordinary days memorable. 🩵"
+ },
+ {
+  title:"Our Song 🎵",
+  text:"Khushiyaan by Juss and MixSingh. A little song for a little part of our world. 🩵"
+ }
+];
+
+function openGift(i){
+ document.getElementById("popupTitle").textContent=gifts[i].title;
+
+ const content=document.getElementById("popupText");
+ content.textContent=gifts[i].text;
+
+ if(i===1) content.className="letter";
+ else content.className="";
+
+ if(i===3){
+  const link=document.createElement("a");
+  link.className="song";
+  link.href="https://www.youtube.com/results?search_query=Khushiyaan+Juss+Mixsingh";
+  link.target="_blank";
+  link.rel="noopener";
+  link.textContent="FIND OUR SONG ♡";
+  content.appendChild(document.createElement("br"));
+  content.appendChild(link);
+ }
+
+ document.getElementById("popup").classList.remove("hidden");
+}
+
+function closeGift(){
+ document.getElementById("popup").classList.add("hidden");
+}
+
+// Floating decorations
+const symbols=["♡","✧","🩵","🤍","✿"];
+
+for(let i=0;i<18;i++){
+ const el=document.createElement("span");
+ el.textContent=symbols[i%symbols.length];
+ el.style.left=Math.random()*100+"vw";
+ el.style.animationDuration=(8+Math.random()*8)+"s";
+ el.style.animationDelay=Math.random()*8+"s";
+ document.getElementById("decorations").appendChild(el);
+}
+</script>
+
+</body>
+</html>
